@@ -1,0 +1,52 @@
+-- =====================================================
+-- Ejercicio 02 — DENSE_RANK y top-N por grupo
+-- =====================================================
+-- Instrucciones: descomenta y completa cada consulta.
+
+-- 1. Calcula el total de gramos por pez con DENSE_RANK,
+--    particionado por tanque (compara con RANK del ejercicio 01)
+-- SELECT
+--     f.name,
+--     f.tank_id,
+--     SUM(fd.amount_grams) AS total_gramos,
+--     DENSE_RANK() OVER (
+--         PARTITION BY f.tank_id
+--         ORDER BY SUM(fd.amount_grams) DESC
+--     ) AS posicion
+-- FROM fish AS f
+-- INNER JOIN feedings AS fd ON f.id = fd.fish_id
+-- GROUP BY f.id, f.name, f.tank_id;
+
+-- 2. Usa un CTE para encontrar el pez MÁS alimentado de cada
+--    tanque (top-1 por grupo)
+-- WITH ranking AS (
+--     SELECT
+--         f.name,
+--         f.tank_id,
+--         SUM(fd.amount_grams) AS total_gramos,
+--         ROW_NUMBER() OVER (
+--             PARTITION BY f.tank_id
+--             ORDER BY SUM(fd.amount_grams) DESC
+--         ) AS posicion
+--     FROM fish AS f
+--     INNER JOIN feedings AS fd ON f.id = fd.fish_id
+--     GROUP BY f.id, f.name, f.tank_id
+-- )
+-- SELECT * FROM ranking WHERE posicion = 1;
+
+-- 3. Usa un CTE con RANK para mostrar el top-2 de cada tanque
+--    (incluyendo empates en la posición 1)
+-- WITH ranking AS (
+--     SELECT
+--         f.name,
+--         f.tank_id,
+--         SUM(fd.amount_grams) AS total_gramos,
+--         RANK() OVER (
+--             PARTITION BY f.tank_id
+--             ORDER BY SUM(fd.amount_grams) DESC
+--         ) AS posicion
+--     FROM fish AS f
+--     INNER JOIN feedings AS fd ON f.id = fd.fish_id
+--     GROUP BY f.id, f.name, f.tank_id
+-- )
+-- SELECT * FROM ranking WHERE posicion <= 2;

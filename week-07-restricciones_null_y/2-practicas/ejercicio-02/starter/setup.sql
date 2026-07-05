@@ -1,0 +1,6 @@
+-- =====================================================
+-- Ejercicio 02 — Restricciones y PRAGMA
+-- Dominio: Acuario 🐠
+-- =====================================================
+-- Base de datos vacía: tú crearás las tablas con
+-- restricciones en ejercicio.sql

@@ -1,0 +1,33 @@
+-- =====================================================
+-- Ejercicio 01 — ROW_NUMBER y RANK básicos
+-- =====================================================
+-- Instrucciones: descomenta y completa cada consulta.
+
+-- 1. Numera los peces con ROW_NUMBER, ordenados por nombre
+--    (sin partición, ventana global)
+-- SELECT name, ROW_NUMBER() OVER (ORDER BY name) AS numero
+-- FROM fish;
+
+-- 2. Calcula el total de gramos por pez, y asígnales un RANK
+--    según ese total (de mayor a menor)
+-- SELECT
+--     f.name,
+--     SUM(fd.amount_grams) AS total_gramos,
+--     RANK() OVER (ORDER BY SUM(fd.amount_grams) DESC) AS posicion
+-- FROM fish AS f
+-- INNER JOIN feedings AS fd ON f.id = fd.fish_id
+-- GROUP BY f.id, f.name;
+
+-- 3. Igual que el anterior, pero particionado por tank_id
+--    (ranking independiente dentro de cada tanque)
+-- SELECT
+--     f.name,
+--     f.tank_id,
+--     SUM(fd.amount_grams) AS total_gramos,
+--     RANK() OVER (
+--         PARTITION BY f.tank_id
+--         ORDER BY SUM(fd.amount_grams) DESC
+--     ) AS posicion
+-- FROM fish AS f
+-- INNER JOIN feedings AS fd ON f.id = fd.fish_id
+-- GROUP BY f.id, f.name, f.tank_id;

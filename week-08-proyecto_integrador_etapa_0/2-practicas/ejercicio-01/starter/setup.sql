@@ -1,0 +1,6 @@
+-- =====================================================
+-- Ejercicio 01 — DDL + DML integrado
+-- Dominio: Acuario 🐠
+-- =====================================================
+-- Base de datos vacía: la construyes tú completa en
+-- ejercicio.sql, combinando DDL y DML.

@@ -1,0 +1,39 @@
+-- =====================================================
+-- Ejercicio 02 — CASE WHEN y CTE combinados
+-- =====================================================
+-- Instrucciones: descomenta y completa cada consulta.
+
+-- 1. Clasifica cada tanque como 'Pequeño' (<100), 'Mediano'
+--    (100-250) o 'Grande' (>250)
+-- SELECT
+--     name,
+--     capacity_liters,
+--     CASE
+--         WHEN capacity_liters < 100 THEN 'Pequeño'
+--         WHEN capacity_liters BETWEEN 100 AND 250 THEN 'Mediano'
+--         ELSE 'Grande'
+--     END AS categoria
+-- FROM tanks;
+
+-- 2. Cuenta cuántas especies son de agua dulce y cuántas de
+--    agua salada, en una sola consulta (COUNT + CASE WHEN)
+-- SELECT
+--     COUNT(CASE WHEN is_freshwater = 1 THEN 1 END) AS total_dulce,
+--     COUNT(CASE WHEN is_freshwater = 0 THEN 1 END) AS total_salada
+-- FROM species;
+
+-- 3. Usa un CTE para clasificar los tanques por tamaño, y luego
+--    cuenta cuántos hay de cada categoría
+-- WITH clasificacion AS (
+--     SELECT
+--         name,
+--         CASE
+--             WHEN capacity_liters < 100 THEN 'Pequeño'
+--             WHEN capacity_liters BETWEEN 100 AND 250 THEN 'Mediano'
+--             ELSE 'Grande'
+--         END AS categoria
+--     FROM tanks
+-- )
+-- SELECT categoria, COUNT(*) AS total
+-- FROM clasificacion
+-- GROUP BY categoria;

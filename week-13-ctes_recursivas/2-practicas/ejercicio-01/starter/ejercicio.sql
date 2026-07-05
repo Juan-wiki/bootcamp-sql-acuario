@@ -1,0 +1,38 @@
+-- =====================================================
+-- Ejercicio 01 — Árbol jerárquico de peces
+-- =====================================================
+-- Instrucciones: descomenta y completa cada consulta.
+
+-- 1. Muestra la generación fundadora (peces sin progenitor)
+-- SELECT * FROM fish WHERE parent_fish_id IS NULL;
+
+-- 2. Recorre el árbol genealógico completo con WITH RECURSIVE,
+--    mostrando en qué generación está cada pez
+-- WITH RECURSIVE arbol_genealogico AS (
+--     SELECT id, name, parent_fish_id, 1 AS generacion
+--     FROM fish
+--     WHERE parent_fish_id IS NULL
+--
+--     UNION ALL
+--
+--     SELECT f.id, f.name, f.parent_fish_id, ag.generacion + 1
+--     FROM fish AS f
+--     INNER JOIN arbol_genealogico AS ag ON f.parent_fish_id = ag.id
+-- )
+-- SELECT * FROM arbol_genealogico
+-- ORDER BY generacion, name;
+
+-- 3. Muestra solo los peces de la 3ra generación en adelante
+-- WITH RECURSIVE arbol_genealogico AS (
+--     SELECT id, name, parent_fish_id, 1 AS generacion
+--     FROM fish
+--     WHERE parent_fish_id IS NULL
+--
+--     UNION ALL
+--
+--     SELECT f.id, f.name, f.parent_fish_id, ag.generacion + 1
+--     FROM fish AS f
+--     INNER JOIN arbol_genealogico AS ag ON f.parent_fish_id = ag.id
+-- )
+-- SELECT * FROM arbol_genealogico
+-- WHERE generacion >= 3;

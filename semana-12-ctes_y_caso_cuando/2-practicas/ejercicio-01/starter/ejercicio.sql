@@ -1,0 +1,34 @@
+-- =====================================================
+-- Ejercicio 01 — CTE simples y encadenados
+-- =====================================================
+-- Instrucciones: descomenta y completa cada consulta.
+
+-- 1. Usa un CTE para calcular el total de gramos por pez
+-- WITH totales AS (
+--     SELECT fish_id, SUM(amount_grams) AS total_gramos
+--     FROM feedings
+--     GROUP BY fish_id
+-- )
+-- SELECT * FROM totales;
+
+-- 2. Encadena un segundo CTE para filtrar solo los peces con
+--    más de 4 gramos totales
+-- WITH totales AS (
+--     SELECT fish_id, SUM(amount_grams) AS total_gramos
+--     FROM feedings
+--     GROUP BY fish_id
+-- ),
+-- bien_alimentados AS (
+--     SELECT * FROM totales WHERE total_gramos > 4
+-- )
+-- SELECT * FROM bien_alimentados;
+
+-- 3. Combina el CTE con JOIN a fish para mostrar el nombre real
+-- WITH totales AS (
+--     SELECT fish_id, SUM(amount_grams) AS total_gramos
+--     FROM feedings
+--     GROUP BY fish_id
+-- )
+-- SELECT f.name, t.total_gramos
+-- FROM fish AS f
+-- INNER JOIN totales AS t ON f.id = t.fish_id;
